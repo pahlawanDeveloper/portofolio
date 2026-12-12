@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Portofolio Diki Paris - Software Engineer</title>
+<meta name="claude:search" content="Portofolio pribadi seorang software engineer dengan tampilan pixel art ala game retro. Berisi tentang saya, keahlian, pengalaman kerja dan daftar project yang bisa difilter. Tersedia mode siang dan malam. Mirip situs portofolio bertema 8-bit.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#bfe6ff;--panel:#fff8e1;--ink:#1b1333;--muted:#4a3f6b;
+  --pink:#e0407a;--blue:#2563eb;--gold:#ffb703;--green:#1f9d63;
+  --line:#1b1333;--shadow:#1b1333;--onaccent:#fff;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#150f2b;--panel:#251b47;--ink:#f5efe0;--muted:#b9acdf;
+    --pink:#ff7aa8;--blue:#4cc9f0;--gold:#ffd23f;--green:#3ddc97;
+    --line:#7a66e0;--shadow:#050310;--onaccent:#150f2b;color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#150f2b;--panel:#251b47;--ink:#f5efe0;--muted:#b9acdf;
+  --pink:#ff7aa8;--blue:#4cc9f0;--gold:#ffd23f;--green:#3ddc97;
+  --line:#7a66e0;--shadow:#050310;--onaccent:#150f2b;color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'VT323','Courier New',monospace;font-size:22px;line-height:1.3;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:32px 32px;background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;background:var(--bg);opacity:.9;z-index:-1}
+h1,h2,h3,.px{font-family:'Press Start 2P','Courier New',monospace;font-weight:400;line-height:1.5;margin:0}
+a{color:inherit}
+:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.box{background:var(--panel);border:4px solid var(--line);box-shadow:6px 6px 0 var(--shadow)}
+.btn{display:inline-block;font:12px/1.4 'Press Start 2P',monospace;padding:14px 18px;background:var(--gold);color:#1b1333;border:4px solid var(--line);box-shadow:5px 5px 0 var(--shadow);text-decoration:none;cursor:pointer}
+.btn.alt{background:var(--panel);color:var(--ink)}
+.btn:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--shadow)}
+.btn:active{transform:translate(5px,5px);box-shadow:0 0 0 var(--shadow)}
+
+/* nav */
+nav{padding:16px 0}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav .logo{font:14px 'Press Start 2P',monospace;text-decoration:none;color:var(--ink)}
+nav ul{display:flex;gap:6px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav ul a{font:10px 'Press Start 2P',monospace;text-decoration:none;padding:8px 10px;display:block;border:3px solid transparent}
+nav ul a:hover{border-color:var(--line);background:var(--panel)}
+#theme{font:10px 'Press Start 2P',monospace;padding:8px 10px;background:var(--panel);color:var(--ink);border:3px solid var(--line);cursor:pointer}
+
+/* hero */
+.hero{padding:40px 0 56px}
+.hero .wrap{display:grid;grid-template-columns:200px 1fr;gap:36px;align-items:center}
+#avatar{width:200px;height:200px;object-fit:cover;image-rendering:pixelated;border:4px solid var(--line);background:var(--gold);box-shadow:6px 6px 0 var(--shadow);animation:bob 1.2s steps(2) infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.hero .hello{font-size:26px;color:var(--muted)}
+.hero h1{font-size:clamp(20px,4.6vw,38px);margin:8px 0 14px}
+.hero .type{font-size:28px;min-height:1.4em}
+.cursor{display:inline-block;width:12px;height:22px;background:var(--pink);vertical-align:-3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero .cta{display:flex;gap:16px;flex-wrap:wrap;margin-top:26px}
+
+section{padding:48px 0}
+h2{font-size:clamp(16px,3.4vw,22px);margin-bottom:26px}
+h2::before{content:"";display:inline-block;width:18px;height:18px;background:var(--pink);margin-right:12px;box-shadow:4px 4px 0 var(--shadow);vertical-align:-2px}
+
+.about{padding:24px}
+.about p{margin:0 0 12px;font-size:24px}
+.about p:last-child{margin:0}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
+.skills .box{padding:18px}
+.skills h3{font-size:12px;margin-bottom:14px;color:var(--blue)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:20px;padding:2px 10px;border:3px solid var(--line);background:var(--bg)}
+
+/* timeline */
+.tl{border-left:6px solid var(--line);margin-left:10px;padding-left:28px;display:grid;gap:26px}
+.job{padding:18px 20px;position:relative}
+.job::before{content:"";position:absolute;left:-46px;top:22px;width:20px;height:20px;background:var(--gold);border:4px solid var(--line)}
+.job .when{font:10px 'Press Start 2P',monospace;color:var(--pink);margin-bottom:8px}
+.job h3{font-size:13px;margin-bottom:4px}
+.job .org{color:var(--muted);margin-bottom:8px}
+.job ul{margin:0;padding-left:22px}
+.job li{margin-bottom:4px}
+
+/* projects */
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+.filters button{font:10px 'Press Start 2P',monospace;padding:10px 12px;background:var(--panel);color:var(--ink);border:3px solid var(--line);box-shadow:3px 3px 0 var(--shadow);cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--green);color:var(--onaccent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:26px}
+.proj{padding:18px;display:flex;flex-direction:column;gap:10px}
+.proj:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--shadow)}
+.proj .kind{font:10px 'Press Start 2P',monospace;color:var(--onaccent);background:var(--blue);padding:5px 8px;align-self:flex-start}
+.proj h3{font-size:12px;line-height:1.7}
+.proj p{margin:0;flex:1}
+.proj .org{color:var(--muted);font-size:20px}
+.proj .chips .chip{font-size:18px;padding:0 8px}
+.proj[hidden]{display:none}
+
+.more{margin-top:48px}
+.more h3{font-size:14px;margin-bottom:20px}
+.more .count{color:var(--pink)}
+.plist{list-style:none;margin:0;padding:18px 22px;column-width:340px;column-gap:32px}
+.plist li{break-inside:avoid;position:relative;padding:0 0 10px 22px;font-size:20px;line-height:1.2}
+.plist li::before{content:"";position:absolute;left:0;top:5px;width:10px;height:10px;background:var(--green);box-shadow:2px 2px 0 var(--shadow)}
+/* contact */
+.contact{padding:26px;text-align:center}
+.contact p{font-size:24px;margin:0 0 18px}
+.contact .links{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+footer{text-align:center;padding:30px 20px 40px;color:var(--muted)}
+
+@media (max-width:720px){
+  body{font-size:21px}
+  .hero .wrap{grid-template-columns:1fr;text-align:center;justify-items:center}
+  .hero .cta{justify-content:center}
+  #avatar{width:160px;height:160px}
+  .tl{margin-left:6px;padding-left:22px}
+  .job::before{left:-40px}
+  nav .wrap{justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top">&lt;DIKI/&gt;</a>
+    <ul>
+      <li><a href="#tentang">Tentang</a></li>
+      <li><a href="#skill">Skill</a></li>
+      <li><a href="#pengalaman">Pengalaman</a></li>
+      <li><a href="#project">Project</a></li>
+    </ul>
+    <button id="theme" type="button" aria-label="Ganti mode siang atau malam">Siang/Malam</button>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <img id="avatar" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABsklEQVR42mNkoABICxv/Z2BgYODm/Mvw9TszAwMDA8PTt2cZSTGDhRSLsFnAzfmXAd0RpAAmYhXCLII5BtlRuBwL48MwNvWMxIYAzAHIvoSJaSgZMNy4dwFDHlnd1+/MWKOHCZeFuFxtrK3LwM35F245AwMDw417Fxg0lAxQHAVjI/OJDgGYj7H5Ft3HxAKSQgDdB+i+IGQ5LDSomghJAaSEDhO+ICPXV4TMIioXIKd8SgGu+KdZFNCkIBoUDjg0JQCDD8P41FHFATBD0Wli5cmqjL5+Z2bg5vzLcGhKAINdzga8BsHkYTTMAYQqKLy5YGOlPoOMihxFcfzkziMG//aLOHMBC7EGifvXM8iImEAMfXOG4eXGRpLkB20uGPAoGNzlgH/7RTib5xkPA88zHgzfPbnzCEUMXR2yGSQlwqdvzzIiN0i+SH3BUIMterCpw9dQJRgFxsmbMcQOzNhFlBg2vSRlQ/RQgAGHDDcMCx0y3HCaQXGzHBvAZSHVsiG2ZvbZub5EGYoc9IRCgOheDMwhhBwBs5zYHhLR5QDMQGxZD12clO4ZCyUl3MhrEQ1LBwAA+5nfTdX1AY8AAAAASUVORK5CYII=" width="32" height="32" alt="Avatar kartun pixel Diki Paris">
+    <div>
+      <div class="hello">Halo, saya</div>
+      <h1>DIKI PARIS</h1>
+      <div class="type" aria-live="polite"><span id="typed"></span><span class="cursor"></span></div>
+      <div class="cta">
+        <a class="btn" href="#project">Lihat Project</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="tentang"><div class="wrap">
+  <h2>Tentang Saya</h2>
+  <div class="box about">
+    <p>Saya seorang Software Engineer dengan pengalaman lebih dari 8 tahun dalam membangun aplikasi web, mobile, dan sistem IoT. Saya terbiasa menangani pengembangan dari ujung ke ujung: antarmuka frontend, REST API, basis data, hingga pengelolaan server.</p>
+    <p>Keahlian utama saya meliputi JavaScript (Node.js, React, Next.js), PHP, Python, pengembangan mobile (Java, Kotlin, React Native), serta Firebase.</p>
+  </div>
+</div></section>
+
+<section id="skill"><div class="wrap">
+  <h2>Keahlian</h2>
+  <div class="skills">
+    <div class="box"><h3>Frontend</h3><div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">React.js</span><span class="chip">Next.js</span><span class="chip">Tailwind CSS</span></div></div>
+    <div class="box"><h3>Backend</h3><div class="chips"><span class="chip">Node.js</span><span class="chip">PHP</span><span class="chip">Python</span></div></div>
+    <div class="box"><h3>Mobile</h3><div class="chips"><span class="chip">Java</span><span class="chip">Kotlin (Android)</span><span class="chip">React Native</span></div></div>
+    <div class="box"><h3>Basis Data</h3><div class="chips"><span class="chip">SQL</span><span class="chip">NoSQL Firebase</span></div></div>
+    <div class="box"><h3>Lainnya</h3><div class="chips"><span class="chip">IoT</span><span class="chip">Face Recognition</span><span class="chip">Pengelolaan Server</span><span class="chip">Docker</span></div></div>
+  </div>
+</div></section>
+
+<section id="pengalaman"><div class="wrap">
+  <h2>Pengalaman Kerja</h2>
+  <div class="tl">
+    <article class="box job"><div class="when">2024 - SEKARANG</div><h3>Frontend Developer</h3><div class="org">Universitas Negeri Gorontalo</div>
+      <ul><li>Mengembangkan dan memelihara antarmuka web berbasis Next.js.</li><li>Membangun komponen UI yang reusable, responsif, dan mudah dikembangkan.</li></ul></article>
+    <article class="box job"><div class="when">2021 - 2024</div><h3>Full-Stack Developer</h3><div class="org">Badan Kepegawaian Daerah</div>
+      <ul><li>Mengembangkan aplikasi web dari sisi frontend maupun backend.</li><li>Mengelola server dan basis data agar sistem berjalan stabil.</li></ul></article>
+    <article class="box job"><div class="when">2018 - 2022</div><h3>Mobile &amp; Frontend Developer</h3><div class="org">Lamahu Multimedia</div>
+      <ul><li>Mengembangkan aplikasi Android dari perancangan hingga implementasi.</li><li>Membangun antarmuka website yang responsif dan mudah digunakan.</li><li>Mengintegrasikan Firebase Database, Firebase Authentication, Push Notification, dan Google Maps pada aplikasi Android.</li></ul></article>
+    <article class="box job"><div class="when">2019 - 2020</div><h3>Web dan Android Developer</h3><div class="org">Dinas Komunikasi dan Informatika Kab. Bone Bolango</div>
+      <ul><li>Membangun website resmi Kabupaten Bone Bolango sebagai kanal informasi publik pemerintah daerah.</li><li>Mengembangkan aplikasi Android sebagai Android Developer di instansi.</li><li>Merancang dan mengembangkan modul aplikasi pemetaan lokasi fasilitas publik.</li><li>Merancang dan mengimplementasikan aplikasi web serta REST API untuk informasi Covid-19.</li></ul></article>
+    <article class="box job"><div class="when">2018 - 2020</div><h3>Full-Stack Developer</h3><div class="org">PT. Smart CCTV Indonesia</div>
+      <ul><li>Membangun website profil perusahaan.</li><li>Mengembangkan aplikasi absensi karyawan berbasis Android dengan validasi lokasi (GPS) dan verifikasi wajah melalui selfie (face recognition).</li><li>Mengelola dan memelihara server perusahaan.</li></ul></article>
+  </div>
+</div></section>
+
+<section id="project"><div class="wrap">
+  <h2>Daftar Project</h2>
+  <div class="filters" role="group" aria-label="Filter project">
+    <button type="button" data-f="all" aria-pressed="true">Semua</button>
+    <button type="button" data-f="Web" aria-pressed="false">Web</button>
+    <button type="button" data-f="Mobile" aria-pressed="false">Mobile</button>
+    <button type="button" data-f="Backend" aria-pressed="false">Backend</button>
+    <button type="button" data-f="Jaringan" aria-pressed="false">Jaringan</button>
+  </div>
+  <div class="grid" id="projects"></div>
+  <div class="more">
+    <h3>Project Lainnya <span class="count">(82)</span></h3>
+    <div class="box"><ul class="plist">
+      <li>Sistem Informasi Keselamatan dan Kesehatan Kerja di PT. PLN (Persero) Area Gorontalo ULPLTD Telaga Berbasis Android</li>
+      <li>Aplikasi Absensi Kehadiran Guru di SMP Negeri 2 Kwandang Menggunakan Quick Response Code Berbasis Android</li>
+      <li>Sistem Informasi Pengelolaan Administrasi dan Keuangan Panti Asuhan Al-Inayah Kecamatan Botupingge Berbasis Web</li>
+      <li>Sistem Informasi Rekam Medis Berbasis Android (Studi Kasus Klinik Rumah Bekam Gorontalo)</li>
+      <li>Sistem Informasi Pemesanan Bentor Berbasis Android di Kecamatan Kwandang</li>
+      <li>Sistem Informasi Pelayanan Badan Penanggulangan Bencana Daerah Berbasis Android pada Badan Penanggulangan Bencana Daerah Kabupaten Bone Bolango</li>
+      <li>Sistem Informasi Pelayanan Pemadam Kebakaran (Damkar) Berbasis Android pada Damkar Kota Gorontalo</li>
+      <li>Sistem Informasi Geografis Penyedia Jasa Ekspedisi Berbasis Android di Kabupaten Gorontalo Utara</li>
+      <li>Aplikasi Kepegawaian Berbasis Android pada Dinas Kependudukan dan Pencatatan Sipil di Kotamobagu</li>
+      <li>Mobile Learning Pemrograman Web Berbasis Android di SMK Negeri 1 Gorontalo</li>
+      <li>Mobile E-Learning Madrasah Tsanawiyah Negeri 1 Gorontalo Utara</li>
+      <li>E-Commerce Produk Kecantikan Berbasis Android pada Vells Makeup Kota Gorontalo</li>
+      <li>Sistem Informasi Seleksi Paskibraka Berbasis Web pada Dinas Kepemudaan dan Olahraga Kabupaten Gorontalo Utara</li>
+      <li>Sistem Informasi Pelayanan Pengaduan Pelanggan PDAM Berbasis WebGIS</li>
+      <li>Sistem Informasi Penjualan Berbasis Android pada Toko Jasa Baru Bangunan di Kota Gorontalo</li>
+      <li>Sistem Informasi Perpustakaan Berbasis Android pada Perpustakaan STMIK Ichsan Gorontalo</li>
+      <li>Penerapan Point Of Sales (POS) dalam Transaksi Penjualan pada Toko Satria</li>
+      <li>Sistem Informasi Rental Mobil di Kota Gorontalo Berbasis Android</li>
+      <li>Sistem Informasi Pemasaran Rumah di Sanur Residence Lamongan</li>
+      <li>Aplikasi Pembelajaran Sholat Sunnah Berbasis Mobile</li>
+      <li>Aplikasi Waiter Berbasis Android pada Cafe and Resto Bale-Bale</li>
+      <li>Sistem Informasi Inventarisasi Buku Bacaan pada Taman Bacaan Teras Inomasa Kecamatan Bintauna Kabupaten Bolaang Mongondow Utara Berbasis Website</li>
+      <li>Sistem Informasi Pemesanan Ruang Karaoke Berbasis Web pada A3 Karaoke Gorontalo</li>
+      <li>Sistem Informasi Manajemen Berita dan Iklan Berbasis Web pada Radio Republik Indonesia Kota Gorontalo</li>
+      <li>Sistem Informasi Pelayanan Dana Perawatan Rumah Sakit di Dinas Kesehatan Provinsi Gorontalo Berbasis Web</li>
+      <li>Aplikasi Sistem Penilaian Basic Training Himpunan Mahasiswa Islam (HmI) Cabang Bolaang Mongondow Raya Berbasis Web</li>
+      <li>Sistem Informasi Penjualan Produk Herbal Penawar Al Maidah Indonesia (HPAI) Gorontalo Berbasis Android</li>
+      <li>Aplikasi Penyewaan dan Pendataan Peralatan Pendakian Berbasis Android pada Polahi Adventure</li>
+      <li>Sistem Informasi Administrasi Desa Berbasis Website pada Kantor Desa Molutabu Kabupaten Bone Bolango</li>
+      <li>Sistem Informasi Objek Wisata Berbasis Website di Bolaang Mongondow Selatan</li>
+      <li>Sistem Informasi Penjualan Alat Kesehatan Berbasis Android di Kota Gorontalo</li>
+      <li>Sistem Informasi Pemesanan Makanan Berbasis Android di Rumah Makan Geprek Tiar Kota Gorontalo</li>
+      <li>Sistem Informasi Geografis Objek Wisata di Kabupaten Boalemo Berbasis Android</li>
+      <li>Aplikasi Mobile Commerce Kuliner Modern Berbasis Android pada Green Park Cafe and Foodcourt</li>
+      <li>E-Divers Informasi Spot Diving dan Panduan Diving Berbasis Android pada Bolsel Diving Club</li>
+      <li>Sistem Informasi Koperasi Warga Makmur Berbasis Android pada Masyarakat Kabupaten Gorontalo Utara</li>
+      <li>Sistem Informasi Penjualan Tahu dan Tempe Berbasis Android pada UD. Tahu Avita Desa Alakasing</li>
+      <li>Aplikasi Mobile Commerce Kue Khas Bolango Berbasis Smartphone Android</li>
+      <li>Sistem Informasi Pengarsipan Berbasis Web pada Dinas Komunikasi dan Informatika Kabupaten Gorontalo Utara</li>
+      <li>Sistem Informasi Pendaftaran Pelatihan Tenaga Ahli Jasa Konstruksi Berbasis Android pada Dinas Pekerjaan Umum, Penataan Ruang, Perumahan &amp; Kawasan Permukiman Provinsi Gorontalo</li>
+      <li>Sistem Informasi Pelaporan Anggaran Sekolah Berbasis Web di SMP Negeri 1 Botupingge</li>
+      <li>Sistem Informasi Jual Beli Limbah Berbasis Android di Barokah Plastik Kota Gorontalo</li>
+      <li>Sistem Informasi Repository Laporan PKL Siswa pada SMK Negeri 1 Suwawa Berbasis Android</li>
+      <li>Sistem Informasi Geografis Pemetaan Lokasi Stunting di Kecamatan Kwandang Berbasis Web</li>
+      <li>Aplikasi Wisata Paralayang Bukit Arang Lonuo Berbasis Android pada Kecamatan Tilongkabila</li>
+      <li>Sistem Informasi Monitoring Pengiriman Bahan Bakar Minyak (BBM) Berbasis Web di PT. Gemilang Energi Mandiri</li>
+      <li>Sistem Informasi Penyewaan Kendaraan Bermotor Berbasis IoT</li>
+      <li>Sistem Informasi Geografis Tempat Ibadah Agama Hindu Berbasis Android di Kecamatan Toili Barat Kabupaten Banggai</li>
+      <li>Sistem Informasi Rumah Kos Kharisma Berbasis Android</li>
+      <li>Pengembangan E-Commerce Menggunakan Metode Location Based Service dan Haversine Formula Berbasis Android pada Pemasaran Hasil Peternakan Daerah Kabupaten Gorontalo</li>
+      <li>Sistem Informasi Layanan Pengajuan Buku Tanah dan Sertifikat Tanah Berbasis Android pada Kantor Pertanahan Limboto</li>
+      <li>Sistem Informasi Kegiatan Bhayangkari Berbasis Android di Polsek Atinggola</li>
+      <li>Sistem Informasi Penjualan Material Bangunan Berbasis Android pada Kelompok Usaha Desa Salongo</li>
+      <li>Sistem Informasi Reservasi Minanga Resort Berbasis Android</li>
+      <li>Sistem Informasi Pengaduan Masyarakat di Kecamatan Kota Timur Berbasis Android</li>
+      <li>Sistem Informasi Monitoring Balita Stunting Berbasis Android pada Puskesmas Biau Gorontalo Utara</li>
+      <li>Sistem Informasi Penjualan Hasil Tani pada Kelompok Tani Berbasis Android di Kabupaten Bolaang Mongondow Utara</li>
+      <li>Sistem Informasi Geografis Pemetaan Lahan Burung Maleo Berbasis Android di Balai Taman Nasional Bogani Nani Wartabone Kabupaten Bolaang Mongondow Provinsi Sulawesi Utara</li>
+      <li>Sistem Informasi Pengolahan Data Portofolio Penilaian Siswa di SMPN 1 Kabila Berbasis Android</li>
+      <li>Sistem Informasi Pemantauan Perkembangan Ibu Hamil serta Jadwal Imunisasi Balita Berbasis Android pada Puskesmas Kota Timur Kota Gorontalo</li>
+      <li>Sistem Pendukung Keputusan Penilaian Karyawan Terbaik Menggunakan Metode Weighted Aggregated Sum Product Assessment pada Asuransi Sinar Mas Gorontalo</li>
+      <li>Pengembangan Aplikasi Layanan Iklan dan Berita Berbasis Android</li>
+      <li>Sistem Informasi Kualitas Tebu Petani pada Pabrik Gula Tolangohula</li>
+      <li>Pengembangan Sistem Informasi E-Arsip Berbasis Web pada Kantor Badan Kesatuan Bangsa dan Politik Provinsi Gorontalo</li>
+      <li>Sistem Informasi Penyedia Asisten Rumah Tangga Berbasis Web di Yayasan Setya Asih Mandiri Kota Gorontalo</li>
+      <li>Sistem Informasi Geografis Pengelolaan Lahan Kawasan Hutan Berbasis Web</li>
+      <li>Sistem Informasi Manajemen Berbasis Website pada Guest House Hotel Kota Gorontalo</li>
+      <li>Sistem Pakar Servis dan Perawatan Sepeda Motor pada Dealer Yamaha Limboto Menggunakan Metode Certainty Factor</li>
+      <li>Sistem Informasi Manajemen Berita Berbasis Web pada Badan Standarisasi Instrumen Pertanian Provinsi Gorontalo</li>
+      <li>Sistem Cerdas Deteksi dan Penanganan Gangguan Kesehatan Mental Perempuan dan Anak Menggunakan Metode Certainty Factor Berbasis Android</li>
+      <li>Aplikasi E-Learning Mata Pelajaran Matematika pada SMK Negeri 1 Kaidipang</li>
+      <li>Sistem Informasi Pelaporan Bantuan Pertanian Berbasis Website pada Dinas Pertanian Bolaang Mongondow Utara</li>
+      <li>Sistem Informasi Rawat Inap Pasien Penyakit Jiwa di RSUD Tombulilato Berbasis Android</li>
+      <li>Sistem Informasi Penderita Stunting Berbasis Website pada Dinas Kesehatan Provinsi Gorontalo</li>
+      <li>Mobile Commerce Pemasaran Barang Elektronik Berbasis Android pada PT. Listar Putra Gorontalo</li>
+      <li>Sistem Informasi Rekapan Pembayaran Sampah Berbasis Android di Unit Pelaksana Teknis Dinas Tempat Pemrosesan Akhir (UPTD TPA) Talumelito</li>
+      <li>Sistem Pendukung Keputusan dalam Menentukan UMKM Potensial Ekspor Menggunakan Metode Weighted Aggregated Sum Product Assessment di Dinas Tenaga Kerja Koperasi dan UMKM Bone Bolango</li>
+      <li>Sistem Informasi Tata Kearsipan pada Dinas Kearsipan dan Perpustakaan Kota Gorontalo Berbasis Web</li>
+      <li>Sistem Informasi Manajemen Member di Ocean Gym Berbasis Framework Laravel di Kota Gorontalo</li>
+      <li>Sistem Informasi Pengelolaan Pendaftaran Nikah dan Pengarsipan Dokumen Peristiwa Nikah Berbasis Progressive Web App pada Kantor Urusan Agama Kecamatan Bulango Selatan</li>
+      <li>Sistem Informasi Manajemen Persediaan Barang Berbasis Web pada PT. Forisa Nusapersada Gorontalo</li>
+      <li>Sistem Pendukung Keputusan Pemilihan Ketua Program Studi Terbaik Berbasis Web Menggunakan Metode Weighted Product di Universitas Ichsan Gorontalo Utara</li>
+    </ul></div>
+  </div>
+</div></section>
+
+</main>
+<footer>Dibuat dengan piksel dan kopi.</footer>
+
+<script>
+(function(){
+  // project data
+  var P=[
+    {t:"Absensi Selfie dan Validasi Lokasi",o:"PT. Smart CCTV Indonesia",k:["Mobile"],d:"Aplikasi absensi karyawan berbasis Android dengan verifikasi wajah melalui selfie dan validasi lokasi GPS.",s:["Android", "GPS", "Selfie"]},
+    {t:"SIKAP - Sistem Informasi Kinerja Pegawai",o:"Pemerintah Kabupaten Gorontalo",k:["Backend"],d:"Sistem informasi kinerja pegawai yang mengintegrasikan data absensi dari mesin finger solution ke dalam aplikasi SIKAP.",s:["Fingerprint", "Integrasi Data"]},
+    {t:"Tikades - Pengolahan Data Desa",o:"",k:["Web", "Mobile"],d:"Platform pengelolaan data desa berbasis web dan Android. Web menyediakan halaman publik desa dan panel administrator. Aplikasi Android memungkinkan warga mengirim pengaduan (darurat, kamtibmas, kesehatan, dan lainnya) serta mengajukan surat yang dibuat otomatis oleh sistem sesuai jenis yang dipilih.",s:["Web", "Android", "Surat Otomatis"]},
+    {t:"Acaraku",o:"",k:["Mobile"],d:"Aplikasi Android untuk pendaftaran acara dan event, dilengkapi form registrasi serta pemindaian QR code sebagai tiket masuk.",s:["Android", "QR Code"]},
+    {t:"Hallo Patali",o:"Kabupaten Bone Bolango",k:["Mobile"],d:"Aplikasi marketplace berbasis Android yang menghubungkan penjual dan pembeli di wilayah Kabupaten Bone Bolango.",s:["Android", "Marketplace"]},
+    {t:"Aplikasi Perpustakaan Digital",o:"SMA Negeri di wilayah Kawedanan",k:["Mobile"],d:"Aplikasi perpustakaan berbasis Android untuk meminjam buku secara daring dan membacanya langsung melalui ponsel.",s:["Android", "E-Book"]},
+    {t:"Aplikasi CAT Ujian Polri",o:"",k:["Web"],d:"Aplikasi Computer Assisted Test (CAT) untuk pelaksanaan ujian Polri.",s:["CAT", "Ujian Online"]},
+    {t:"Aplikasi Berkas Online",o:"Badan Kepegawaian Daerah",k:["Web"],d:"Aplikasi pengelolaan berkas kepegawaian secara daring.",s:["Web", "Dokumen"]},
+    {t:"TAMARA Care",o:"",k:["Mobile"],d:"Aplikasi pendukung program Tablet Tambah Darah (TTD) di tingkat Puskesmas untuk membantu remaja putri, wanita usia subur, dan ibu hamil mencegah anemia, dengan fitur jadwal minum tablet dan notifikasi pengingat.",s:["Android", "Kesehatan", "Notifikasi"]},
+    {t:"e-Diary DM",o:"",k:["Mobile"],d:"Aplikasi Android untuk mengontrol pola makan pasien Diabetes Mellitus. Menyusun jadwal aktivitas harian dari data yang dimasukkan pengguna, mencakup perhitungan berat badan ideal, rekomendasi jenis menu sesuai berat badan, serta notifikasi pengingat olahraga, waktu makan, dan waktu minum obat.",s:["Android", "Kesehatan", "Notifikasi"]},
+    {t:"Digimosque",o:"",k:["Jaringan"],d:"Layanan hotspot berbasis server RADIUS pada Mikrotik. Pengguna mendaftar melalui halaman Mikrotik, lalu username dan password dikirim otomatis ke WhatsApp pendaftar untuk login.",s:["Mikrotik", "RADIUS", "WhatsApp"]},
+    {t:"Absensi Tenaga Outsourcing",o:"",k:["Mobile"],d:"Aplikasi absensi Android untuk tenaga outsourcing dengan validasi lokasi, foto selfie, dan pengaturan shift kerja.",s:["Android", "GPS", "Shift"]},
+    {t:"SI JARUM - Pertimbangan Hukum",o:"Kejaksaan Negeri Kabupaten Gorontalo",k:["Web"],d:"Inovasi layanan digital Kejari Kabupaten Gorontalo untuk mempermudah permohonan dan pemberian pertimbangan hukum secara daring.",s:["Web", "Layanan Publik"]}
+  ];
+  var g=document.getElementById('projects');
+  P.forEach(function(p){
+    var a=document.createElement('article');a.className='box proj';a.dataset.k=p.k.join(',');
+    var kind=document.createElement('span');kind.className='kind';kind.textContent=p.k.join(' / ');
+    var h=document.createElement('h3');h.textContent=p.t;
+    var o=document.createElement('div');o.className='org';o.textContent=p.o;o.hidden=!p.o;
+    var d=document.createElement('p');d.textContent=p.d;
+    var c=document.createElement('div');c.className='chips';
+    p.s.forEach(function(x){var s=document.createElement('span');s.className='chip';s.textContent=x;c.appendChild(s)});
+    [kind,h,o,d,c].forEach(function(e){a.appendChild(e)});g.appendChild(a);
+  });
+  var fb=document.querySelectorAll('.filters button');
+  fb.forEach(function(b){b.addEventListener('click',function(){
+    fb.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+    var f=b.dataset.f;
+    g.querySelectorAll('.proj').forEach(function(c){c.hidden=!(f==='all'||c.dataset.k.split(',').indexOf(f)>-1)});
+  })});
+
+  // typewriter
+  var words=["Software Engineer","Full-Stack Developer","Mobile dan Web Developer"],wi=0,ci=0,del=false,el=document.getElementById('typed');
+  var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(still){el.textContent=words[0]}else{(function tick(){
+    var w=words[wi];el.textContent=w.slice(0,ci);
+    if(!del&&ci===w.length){del=true;return setTimeout(tick,1400)}
+    if(del&&ci===0){del=false;wi=(wi+1)%words.length}
+    ci+=del?-1:1;setTimeout(tick,del?40:90);
+  })()}
+
+  // theme toggle
+  var root=document.documentElement,btn=document.getElementById('theme');
+  try{var s=localStorage.getItem('theme');if(s)root.setAttribute('data-theme',s)}catch(e){}
+  btn.addEventListener('click',function(){
+    var dark=root.getAttribute('data-theme')==='dark'||(!root.getAttribute('data-theme')&&window.matchMedia('(prefers-color-scheme: dark)').matches);
+    var n=dark?'light':'dark';root.setAttribute('data-theme',n);
+    try{localStorage.setItem('theme',n)}catch(e){}
+  });
+})();
+</script>
+</body>
+</html>
